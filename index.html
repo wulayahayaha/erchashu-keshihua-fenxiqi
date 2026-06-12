@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>二叉树可视化分析器</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workbench">
+        <aside class="control-panel" aria-label="输入与操作">
+          <div class="brand">
+            <p class="course">数据结构综合作业</p>
+            <h1>二叉树可视化分析器</h1>
+          </div>
+
+          <label class="field">
+            <span>层序输入</span>
+            <textarea id="treeInput" spellcheck="false">[8, 4, 12, 2, 6, 10, 14, null, null, 5, 7]</textarea>
+          </label>
+
+          <label class="field">
+            <span>目标值</span>
+            <input id="targetInput" type="text" value="6" />
+          </label>
+
+          <div class="button-row" aria-label="主要操作">
+            <button id="analyzeBtn" class="primary-button" type="button">分析</button>
+            <button id="sampleBtn" type="button">示例</button>
+            <button id="clearBtn" type="button">清空</button>
+          </div>
+
+          <div class="button-row secondary-actions" aria-label="扩展操作">
+            <button id="copyBtn" type="button">复制报告</button>
+          </div>
+
+          <div id="message" class="message" role="status"></div>
+        </aside>
+
+        <section class="visual-area" aria-label="图形可视化">
+          <div class="visual-header">
+            <div>
+              <p class="eyebrow">SVG 树图</p>
+              <h2>结构视图</h2>
+            </div>
+            <output id="nodeBadge" class="node-badge">0 个节点</output>
+          </div>
+          <div class="svg-wrap">
+            <svg id="treeSvg" role="img" aria-label="二叉树图形"></svg>
+          </div>
+        </section>
+      </section>
+
+      <section class="result-grid" aria-label="分析结果">
+        <article class="result-card">
+          <h2>遍历结果</h2>
+          <dl id="traversalList" class="definition-list"></dl>
+        </article>
+
+        <article class="result-card">
+          <h2>结构分析</h2>
+          <dl id="statsList" class="definition-list compact"></dl>
+        </article>
+
+        <article class="result-card">
+          <h2>性质判断</h2>
+          <dl id="propertyList" class="definition-list compact"></dl>
+        </article>
+
+        <article class="result-card">
+          <h2>路径查询</h2>
+          <div id="pathResult" class="path-result"></div>
+        </article>
+
+        <article class="result-card wide-card">
+          <h2>文本树形输出</h2>
+          <pre id="textTree" class="text-tree" aria-label="文本形式的二叉树"></pre>
+        </article>
+
+        <article class="result-card wide-card">
+          <h2>输入说明</h2>
+          <ul class="notes">
+            <li>使用层序数组创建二叉树，例如 <code>[8, 4, 12, null, 6]</code>。</li>
+            <li><code>null</code>、<code>#</code>、<code>None</code>、空字符串会被识别为空节点。</li>
+            <li>二叉搜索树判断采用严格规则：左子树所有值小于根，右子树所有值大于根。</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
